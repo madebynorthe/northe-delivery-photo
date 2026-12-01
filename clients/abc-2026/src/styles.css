@@ -14,7 +14,7 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.photo-tile:hover img{transform:none}}
 
 /* Identidade oficial fornecida pela escola; arquivo preservado integralmente. */
-.school-logo{width:100px;height:76px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:10px;padding:4px}
+.school-logo{width:100px;height:76px;object-fit:contain;flex-shrink:0;background:transparent;border-radius:0;padding:0}
 @media(max-width:760px){.site-header{height:92px}.school-logo{width:94px;height:74px}.event-name{font-size:20px}}
 @media(max-width:420px){.site-header{height:86px}.school-logo{width:90px;height:70px}.event-name{font-size:17px}}
 @media(max-width:360px){.school-logo{width:82px;height:65px}.event-name{font-size:16px}.site-header{height:82px}}

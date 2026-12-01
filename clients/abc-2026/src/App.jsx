@@ -13,7 +13,7 @@ function NortheSignature() {
 
 
 function Header({ onReplay }) {
-  return <header className="site-header"><img className="school-logo" src={asset('escola-creche-bebe-aba.png')} alt="Escola Creche Bebê Abá" width="1336" height="1029" /><span className="header-rule" aria-hidden="true" /><span className="event-name">Formatura do ABC</span>{onReplay && <button className="replay-button" onClick={onReplay} aria-label="Rever abertura" title="Rever abertura"><ArrowClockwise size={21} weight="bold" /></button>}</header>;
+  return <header className="site-header"><img className="school-logo" src={asset('escola-creche-bebe-aba-transparente.png')} alt="Escola Creche Bebê Abá" width="1080" height="1080" /><span className="header-rule" aria-hidden="true" /><span className="event-name">Formatura do ABC</span>{onReplay && <button className="replay-button" onClick={onReplay} aria-label="Rever abertura" title="Rever abertura"><ArrowClockwise size={21} weight="bold" /></button>}</header>;
 }
 
 function Hero({ album, replay, onReplay }) {
