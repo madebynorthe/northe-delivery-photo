@@ -9,12 +9,12 @@ let reads=0;
 const readBlob=async(path,options)=>{reads++;assert.equal(path,'album.zip');assert.equal(options.headers.Range,'bytes=10-15');return {stream:new ReadableStream({start(c){c.enqueue(image);c.close();}}),headers:new Headers({'content-range':'bytes 10-15/100','content-length':'6'})};};
 const handle=createGalleryHandler({albums,pages:{'sample-a':'<h1>Gallery</h1>'},readBlob,signZip:async path=>`https://private.example/${path}?temporary=signed`});
 const cookie=`${cookieName('sample-a')}=${key}`;
-test('individual access link sets a secure scoped cookie and removes key from URL',async()=>{
- const r=await handle(req('sample-a','page','&chave='+key));assert.equal(r.status,303);assert.equal(r.headers.get('location'),'/sample-a/');const c=r.headers.get('set-cookie');for(const part of ['Path=/sample-a/','HttpOnly','Secure','SameSite=Lax'])assert.ok(c.includes(part));
+test('individual access link opens immediately and stays reusable without a previous session',async()=>{
+ const r=await handle(req('sample-a','page','&chave='+key));assert.equal(r.status,200);assert.equal(await r.text(),'<h1>Gallery</h1>');assert.equal(r.headers.get('location'),null);const c=r.headers.get('set-cookie');for(const part of ['Path=/sample-a/','HttpOnly','Secure','SameSite=Lax'])assert.ok(c.includes(part));
 });
-test('delivery domain prefix keeps redirect and cookie inside the individual ABC page',async()=>{
+test('delivery domain prefix opens the album directly with a scoped cookie',async()=>{
  const h=createGalleryHandler({albums,pages:{},readBlob,signZip:async()=>'',pathPrefix:'/abc'});
- const r=await h(req('sample-a','page','&chave='+key));assert.equal(r.headers.get('location'),'/abc/sample-a/');assert.ok(r.headers.get('set-cookie').includes('Path=/abc/sample-a/'));
+ const r=await h(req('sample-a','page','&chave='+key));assert.equal(r.status,200);assert.equal(r.headers.get('location'),null);assert.ok(r.headers.get('set-cookie').includes('Path=/abc/sample-a/'));
 });
 test('missing key, wrong key and another album cookie cannot read photos or manifests',async()=>{
  for(const r of [req('sample-a','album'),req('sample-a','page','&chave='+other),req('sample-b','album','',cookie),req('sample-a','page','&chave='+encodeURIComponent('é'.repeat(43)))])assert.equal((await handle(r)).status,401);

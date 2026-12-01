@@ -46,18 +46,20 @@ export function curatePhotos(photos, seed) {
 export function masonryLayout(photos, width) {
   if (!width || !photos.length) return { items: [], height: 0, columns: 2 };
   const columns = width >= 1160 ? 4 : width >= 820 ? 3 : 2;
-  const gap = width < 600 ? 10 : 18;
+  const gap = width < 600 ? 14 : 22;
   const columnWidth = (width - gap * (columns - 1)) / columns;
   const heights = Array(columns).fill(0);
-  let horizontalIndex = 0;
   const items = photos.map(photo => {
-    const isLandscape = landscape(photo);
-    const featured = isLandscape && horizontalIndex++ % 2 === 0;
-    const span = isLandscape && (columns === 2 || featured) ? 2 : 1;
-    let column = 0, top = Infinity;
-    for (let start = 0; start <= columns - span; start++) {
-      const candidate = Math.max(...heights.slice(start, start + span));
-      if (candidate < top) { top = candidate; column = start; }
+    const top = Math.min(...heights);
+    let column = heights.indexOf(top), span = 1;
+    // A wide photo may span two columns only when both are equally low.
+    // Otherwise it keeps its natural ratio in one column, leaving no cavity.
+    if (landscape(photo)) {
+      for (let start = 0; start < columns - 1; start++) {
+        if (Math.abs(heights[start] - top) < .01 && Math.abs(heights[start + 1] - top) < .01) {
+          column = start; span = 2; break;
+        }
+      }
     }
     const itemWidth = columnWidth * span + gap * (span - 1);
     const height = itemWidth / ratio(photo);

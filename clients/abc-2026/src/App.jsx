@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, MotionConfig, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowClockwise, DownloadSimple, ArrowsOut, X, Plus, Minus, Star, GraduationCap } from '@phosphor-icons/react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowClockwise, DownloadSimple, X, Plus, Minus, Star, GraduationCap } from '@phosphor-icons/react';
 import { albumSlug, resolveAlbum, adjacentIndex, clampZoom } from './album';
 import { masonryLayout } from './mosaic.js';
 
@@ -8,7 +8,7 @@ const asset = name => `${import.meta.env.BASE_URL}assets/${name}`;
 const spring = { type: 'spring', stiffness: 165, damping: 17 };
 
 function Header({ onReplay }) {
-  return <header className="site-header"><span className="school-name">Bebê a Bá</span><span className="header-rule" aria-hidden="true" /><span className="event-name">Formatura do ABC</span>{onReplay && <button className="replay-button" onClick={onReplay} aria-label="Rever abertura" title="Rever abertura"><ArrowClockwise size={21} weight="bold" /></button>}</header>;
+  return <header className="site-header"><img className="school-logo" src={asset('escola-creche-bebe-aba.png')} alt="Escola Creche Bebê Abá" width="1336" height="1029" /><span className="header-rule" aria-hidden="true" /><span className="event-name">Formatura do ABC</span>{onReplay && <button className="replay-button" onClick={onReplay} aria-label="Rever abertura" title="Rever abertura"><ArrowClockwise size={21} weight="bold" /></button>}</header>;
 }
 
 function Hero({ album, replay, onReplay }) {
@@ -89,7 +89,10 @@ export function PhotoTile({photo,box,index,name,onOpen,reduced}) {
     if (!failed) { onOpen(index); return; }
     setFailed(false);setSource(`${photo.preview}?retry=${Date.now()}`);
   }
-  return <motion.button className={`photo-tile ${photo.group?'group-photo':''} ${box.span>1?'wide-photo':''}`} style={{left:box.left,top:box.top,width:box.width,height:box.height}} onClick={activate} aria-label={`${failed?'Recarregar':'Abrir'} foto ${index+1} de ${name}`} initial={false} whileTap={reduced?{}:{scale:.985}} transition={{duration:.18}}><img src={source} alt={`Memória ${index+1} da formatura de ${name}`} loading={index<6?'eager':'lazy'} decoding="async" width={photo.width} height={photo.height} onError={recover} onLoad={()=>setFailed(false)}/>{failed?<span className="photo-retry"><ArrowClockwise size={27} weight="bold"/><span>Recarregar foto</span></span>:<span className="expand-photo" aria-hidden="true"><ArrowsOut size={22} weight="bold"/></span>}</motion.button>;
+  return <motion.div className={`photo-card frame-${index%4} ${box.span>1?'wide-photo':''}`} style={{left:box.left,top:box.top,width:box.width,height:box.height}} initial={false} whileTap={reduced?{}:{scale:.985}} transition={{duration:.18}}>
+    <button className="photo-tile" onClick={activate} aria-label={`${failed?'Recarregar':'Abrir'} foto ${index+1} de ${name}`}><img src={source} alt={`Memória ${index+1} da formatura de ${name}`} loading={index<6?'eager':'lazy'} decoding="async" width={photo.width} height={photo.height} onError={recover} onLoad={()=>setFailed(false)}/>{failed&&<span className="photo-retry"><ArrowClockwise size={27} weight="bold"/><span>Recarregar foto</span></span>}</button>
+    <a className="download-thumbnail" href={photo.original} download={photo.filename} aria-label={`Baixar foto ${index+1} de ${name}`} title="Baixar foto original"><DownloadSimple size={19} weight="bold"/></a>
+  </motion.div>;
 }
 
 function PhotoMosaic({album, onOpen}) {

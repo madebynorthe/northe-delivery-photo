@@ -18,7 +18,7 @@ export function createGalleryHandler({albums,pages,readBlob,signZip,pathPrefix='
     const cleanPath=`${pathPrefix}/${slug}/`;
     if(kind==='page'){
       const supplied=url.searchParams.get('chave');
-      if(equal(supplied,album.accessKey))return response(null,303,{'Location':cleanPath,'Set-Cookie':`${cookieName(slug)}=${album.accessKey}; Path=${cleanPath}; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`});
+      if(equal(supplied,album.accessKey))return response(request.method==='HEAD'?null:pages[slug],200,{'Content-Type':'text/html; charset=utf-8','Set-Cookie':`${cookieName(slug)}=${album.accessKey}; Path=${cleanPath}; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`});
       if(!authorized(request,slug,album.accessKey))return response(request.method==='HEAD'?null:lockedPage(),401,{'Content-Type':'text/html; charset=utf-8'});
       return response(request.method==='HEAD'?null:pages[slug],200,{'Content-Type':'text/html; charset=utf-8'});
     }

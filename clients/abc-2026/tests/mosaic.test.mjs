@@ -18,3 +18,13 @@ test('masonry preserves aspect ratios, fits the viewport and never overlaps',()=
  }
 });
 test('empty galleries remain safe during upload',()=>{assert.deepEqual(curatePhotos([],'child'),[]);assert.equal(masonryLayout([],390).height,0);assert.equal(masonryLayout(albums[0].photos,0).items.length,0);});
+
+test('mixed landscape and portrait photos leave no empty cavity inside any masonry column',()=>{
+ for(const album of albums)for(const width of [288,358,700,950,1324]){
+  const layout=masonryLayout(curatePhotos(album.photos,album.slug),width),gap=width<600?14:22,columnWidth=(width-gap*(layout.columns-1))/layout.columns;
+  for(let c=0;c<layout.columns;c++){
+   const center=c*(columnWidth+gap)+columnWidth/2,tiles=layout.items.filter(b=>b.left<=center&&b.left+b.width>=center).sort((a,b)=>a.top-b.top);let bottom=0;
+   for(const box of tiles){assert.ok(Math.abs(box.top-bottom)<.02,`${album.slug} ${width}px column ${c}: empty gap ${box.top-bottom}`);bottom=box.top+box.height+gap;}
+  }
+ }
+});
