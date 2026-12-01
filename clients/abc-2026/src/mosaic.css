@@ -1,0 +1,7 @@
+.photo-grid.masonry-grid{display:block;position:relative;width:100%;gap:0;isolation:isolate}
+.masonry-grid .photo-tile{position:absolute;display:block;aspect-ratio:auto;margin:0;grid-column:auto;background:transparent;border-radius:5px;overflow:hidden;transition:box-shadow .2s}
+.masonry-grid .photo-tile img{width:100%;height:100%;object-fit:contain;transform:none}
+.masonry-grid .photo-tile:hover img{transform:none}
+.masonry-grid .photo-tile:hover{box-shadow:0 7px 22px #12335b20}
+.photo-retry{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#fff4df;color:var(--ink);font-size:14px;font-weight:800;padding:12px}
+@media(max-width:760px){.masonry-grid .photo-tile{border-radius:4px}}

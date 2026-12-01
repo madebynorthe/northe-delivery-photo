@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+.env*
+public/albums/*/fotos/
+public/albums/*/originais/
+public/albums/*/*.zip
+data/*.json
+public/albums/*/album.json
+scripts/__pycache__/
+qa/*.jpg
+qa/*-module.mjs
+._*
