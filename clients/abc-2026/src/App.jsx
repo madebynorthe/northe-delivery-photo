@@ -7,6 +7,11 @@ import { masonryLayout } from './mosaic.js';
 const asset = name => `${import.meta.env.BASE_URL}assets/${name}`;
 const spring = { type: 'spring', stiffness: 165, damping: 17 };
 
+function NortheSignature() {
+  return <span className="northe-signature"><span className="signature-prefix">made by</span><svg className="northe-wordmark" viewBox="70 365 950 145" role="img" aria-label="Northe"><title>Northe</title><image href={asset('northe-brandbook.png')} width="1122" height="1402" /></svg></span>;
+}
+
+
 function Header({ onReplay }) {
   return <header className="site-header"><img className="school-logo" src={asset('escola-creche-bebe-aba.png')} alt="Escola Creche Bebê Abá" width="1336" height="1029" /><span className="header-rule" aria-hidden="true" /><span className="event-name">Formatura do ABC</span>{onReplay && <button className="replay-button" onClick={onReplay} aria-label="Rever abertura" title="Rever abertura"><ArrowClockwise size={21} weight="bold" /></button>}</header>;
 }
@@ -123,9 +128,9 @@ export function App() {
   useEffect(() => {
     if (!slug) { setStatus('welcome'); return; }
     const controller = new AbortController(), path = import.meta.env.VITE_ALBUM_SLUG ? `${import.meta.env.BASE_URL}album.json` : `/albums/${slug}/album.json`, url = new URL(path, window.location.href);
-    fetch(url, { signal: controller.signal }).then(async r => { if (!r.ok) throw new Error('Álbum indisponível'); return r.json(); }).then(data => { setAlbum(resolveAlbum(data, url.href, slug)); setStatus('ready'); document.title = `${data.name} · Formatura do ABC | made by Norte`; }).catch(e => { if (e.name !== 'AbortError') setStatus('missing'); });
+    fetch(url, { signal: controller.signal }).then(async r => { if (!r.ok) throw new Error('Álbum indisponível'); return r.json(); }).then(data => { setAlbum(resolveAlbum(data, url.href, slug)); setStatus('ready'); document.title = `${data.name} · Formatura do ABC | made by Northe`; }).catch(e => { if (e.name !== 'AbortError') setStatus('missing'); });
     return () => controller.abort();
   }, [slug]);
   const replayIntro = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setReplay(v => v + 1); };
-  return <MotionConfig reducedMotion="user"><a href="#album" className="skip-link">Ir para as fotos</a>{status === 'ready' ? <main><Hero album={album} replay={replay} onReplay={replayIntro} /><Album album={album} /><footer className="site-footer"><p>Feito para guardar esse começo.</p><span>made by <strong>Norte</strong></span></footer></main> : <main className="welcome-screen"><Header /><div className="welcome-content"><GraduationCap size={72} weight="duotone" /><h1>{status === 'loading' ? 'Preparando um momento especial…' : status === 'missing' ? 'Vamos encontrar suas memórias.' : 'Toda conquista tem uma história.'}</h1><p>{status === 'loading' ? 'O seu álbum já vai abrir.' : 'Abra o endereço individual que você recebeu para ver as fotos da formatura.'}</p>{status === 'missing' && <button className="primary-button" onClick={() => window.location.reload()}>Tentar novamente</button>}</div><footer className="welcome-footer">made by <strong>Norte</strong></footer></main>}</MotionConfig>;
+  return <MotionConfig reducedMotion="user"><a href="#album" className="skip-link">Ir para as fotos</a>{status === 'ready' ? <main><Hero album={album} replay={replay} onReplay={replayIntro} /><Album album={album} /><footer className="site-footer"><p>Feito para guardar esse começo.</p><NortheSignature /></footer></main> : <main className="welcome-screen"><Header /><div className="welcome-content"><GraduationCap size={72} weight="duotone" /><h1>{status === 'loading' ? 'Preparando um momento especial…' : status === 'missing' ? 'Vamos encontrar suas memórias.' : 'Toda conquista tem uma história.'}</h1><p>{status === 'loading' ? 'O seu álbum já vai abrir.' : 'Abra o endereço individual que você recebeu para ver as fotos da formatura.'}</p>{status === 'missing' && <button className="primary-button" onClick={() => window.location.reload()}>Tentar novamente</button>}</div><footer className="welcome-footer"><NortheSignature /></footer></main>}</MotionConfig>;
 }

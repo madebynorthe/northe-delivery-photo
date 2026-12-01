@@ -18,3 +18,9 @@
 @media(max-width:760px){.site-header{height:92px}.school-logo{width:94px;height:74px}.event-name{font-size:20px}}
 @media(max-width:420px){.site-header{height:86px}.school-logo{width:90px;height:70px}.event-name{font-size:17px}}
 @media(max-width:360px){.school-logo{width:82px;height:65px}.event-name{font-size:16px}.site-header{height:82px}}
+
+/* Wordmark supplied by Northe, framed from the reference without redrawing. */
+.northe-signature{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.northe-wordmark{display:block;width:118px;height:18px;flex-shrink:0;filter:contrast(8);mix-blend-mode:multiply;overflow:hidden}
+.welcome-footer .northe-wordmark{filter:contrast(8) invert(1);mix-blend-mode:screen}
+@media(max-width:760px){.northe-wordmark{width:105px;height:16px}}
