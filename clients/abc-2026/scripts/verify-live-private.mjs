@@ -2,12 +2,12 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const base=process.argv[2]||'https://entregas.madebynorthe.com.br',prefix='/abc';
-const registry=JSON.parse(await fs.readFile('data/private-registry.json','utf8')),keys=JSON.parse(await fs.readFile('data/private-keys.json','utf8'));
+const registry=JSON.parse(await fs.readFile('data/private-registry.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function get(url,options={}){for(let n=0;;n++){try{return await fetch(url,{...options,signal:AbortSignal.timeout(40000)});}catch(e){if(n)throw Error('Request timed out');}}}
 const report={base,albums:[],images:0,originals:0,archives:0,failures:[]};
 for(const [slug,album] of Object.entries(registry)){
- const root=base+prefix+'/'+slug+'/',auth=await get(root+'?chave='+encodeURIComponent(keys[slug]),{redirect:'manual'});assert.equal(auth.status,200,slug+' entry');assert.equal(auth.headers.get('location'),null);const cookie=auth.headers.get('set-cookie')?.split(';')[0];assert.ok(cookie);assert.ok(auth.headers.get('set-cookie').includes('Path='+prefix+'/'+slug+'/'));
+ const root=base+prefix+'/'+slug+'/',auth=await get(root,{redirect:'manual'});assert.equal(auth.status,200,slug+' entry');assert.equal(auth.headers.get('location'),null);const cookie=auth.headers.get('set-cookie')?.split(';')[0];assert.ok(cookie);assert.ok(auth.headers.get('set-cookie').includes('Path='+prefix+'/'+slug+'/'));
  const headers={cookie},page=await get(root,{headers});assert.equal(page.status,200,slug+' page');const html=await page.text();const assets=[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(x=>x[1]);for(const asset of assets)assert.equal((await get(new URL(asset,root))).status,200,slug+' asset');
  const manifest=await get(root+'album.json',{headers});assert.equal(manifest.status,200,slug+' manifest');const data=await manifest.json();assert.equal(data.slug,slug);assert.equal(data.photos.length,album.manifest.photos.length);
  const queue=Object.keys(album.gallery.files);let index=0;

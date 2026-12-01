@@ -10,7 +10,7 @@ export function authorized(request,slug,token){
 }
 export function lockedPage(){return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Seu álbum · Northe</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#063db6;color:#fff9ed;font:18px/1.5 system-ui;text-align:center}main{max-width:480px;padding:32px}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;color:#ffcd37}p{margin:24px 0}strong{letter-spacing:-1px}</style><main><h1>Um momento só seu.</h1><p>Abra o link individual que você recebeu para ver as fotos da formatura.</p><strong>made by Northe</strong></main></html>`;}
 function response(body,status=200,extra={}){return new Response(body,{status,headers:{...baseHeaders,...extra}});}
-export function createGalleryHandler({albums,pages,readBlob,signZip,pathPrefix=''}){
+export function createGalleryHandler({albums,pages,readBlob,signZip,pathPrefix='',allowNamedEntry=false}){
   return async function handle(request){
     const url=new URL(request.url),slug=url.searchParams.get('album'),kind=url.searchParams.get('kind'),album=albums[slug];
     if(!['GET','HEAD'].includes(request.method))return response('Método indisponível',405,{'Allow':'GET, HEAD'});
@@ -18,7 +18,8 @@ export function createGalleryHandler({albums,pages,readBlob,signZip,pathPrefix='
     const cleanPath=`${pathPrefix}/${slug}/`;
     if(kind==='page'){
       const supplied=url.searchParams.get('chave');
-      if(equal(supplied,album.accessKey))return response(request.method==='HEAD'?null:pages[slug],200,{'Content-Type':'text/html; charset=utf-8','Set-Cookie':`${cookieName(slug)}=${album.accessKey}; Path=${cleanPath}; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`});
+      if(allowNamedEntry&&url.searchParams.has('chave'))return response(null,303,{'Location':cleanPath});
+      if(allowNamedEntry||equal(supplied,album.accessKey))return response(request.method==='HEAD'?null:pages[slug],200,{'Content-Type':'text/html; charset=utf-8','Set-Cookie':`${cookieName(slug)}=${album.accessKey}; Path=${cleanPath}; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`});
       if(!authorized(request,slug,album.accessKey))return response(request.method==='HEAD'?null:lockedPage(),401,{'Content-Type':'text/html; charset=utf-8'});
       return response(request.method==='HEAD'?null:pages[slug],200,{'Content-Type':'text/html; charset=utf-8'});
     }

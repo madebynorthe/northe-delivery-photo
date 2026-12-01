@@ -22,7 +22,7 @@ for(const [slug,album] of Object.entries(registry)){
   rewrites.push({source:`${prefix}/${slug}/album.json`,destination:`/api/index?album=${slug}&kind=album`},{source:`${prefix}/${slug}/fotos/:file`,destination:`/api/index?album=${slug}&kind=gallery&file=:file`},{source:`${prefix}/${slug}/originais/:file`,destination:`/api/index?album=${slug}&kind=original&file=:file`},{source:`${prefix}/${slug}/${album.manifest.zip}`,destination:`/api/index?album=${slug}&kind=zip`});
 }
 await fs.writeFile(path.join(root,'data/private-keys.json'),JSON.stringify(keys,null,2),{mode:0o600});await fs.writeFile(path.join(dest,'private/registry.json'),JSON.stringify(registry),{mode:0o600});
-await fs.writeFile(path.join(dest,'private/access-links.json'),JSON.stringify(Object.fromEntries(Object.keys(registry).map(slug=>[slug,`${prefix}/${slug}/?chave=${keys[slug]}`])),null,2),{mode:0o600});
+await fs.writeFile(path.join(dest,'private/access-links.json'),JSON.stringify(Object.fromEntries(Object.keys(registry).map(slug=>[slug,`${prefix}/${slug}/`])),null,2),{mode:0o600});
 await fs.copyFile(path.join(root,'server/private-gallery.mjs'),path.join(dest,'server/private-gallery.mjs'));await fs.copyFile(path.join(root,'server/private-upload.mjs'),path.join(dest,'server/private-upload.mjs'));await fs.copyFile(path.join(root,'server/vercel-entry.mjs'),path.join(dest,'api/index.mjs'));
 // Entry lives in api/, so its shared module remains a sibling directory.
 let entry=await fs.readFile(path.join(dest,'api/index.mjs'),'utf8');entry=entry.replace("from './private-gallery.mjs'","from '../server/private-gallery.mjs'").replace("from './private-upload.mjs'","from '../server/private-upload.mjs'");await fs.writeFile(path.join(dest,'api/index.mjs'),entry);

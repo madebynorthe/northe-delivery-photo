@@ -32,3 +32,13 @@ test('whole ZIP download uses a short-lived URL after authorization',async()=>{
 test('storage that ignores a range fails rather than returning a full ZIP as a photo',async()=>{
  let cancelled=false;const h=createGalleryHandler({albums,pages:{},signZip:()=>{},readBlob:async()=>({stream:new ReadableStream({cancel(){cancelled=true;}}),headers:new Headers({'content-length':'100'})})});const r=await h(req('sample-a','gallery','&file=photo.jpg',cookie));assert.equal(r.status,502);assert.equal(cancelled,true);
 });
+
+test('named entry opens its own album without a key or any existing cookie',async()=>{
+ const pages={'sample-a':'<h1>Album A</h1>','sample-b':'<h1>Album B</h1>'};const h=createGalleryHandler({albums,pages,readBlob,signZip:async()=>'',pathPrefix:'/abc',allowNamedEntry:true});
+ for(const slug of Object.keys(pages)){const r=await h(req(slug,'page'));assert.equal(r.status,200);assert.equal(await r.text(),pages[slug]);assert.equal(r.headers.get('location'),null);assert.ok(r.headers.get('set-cookie').includes('Path=/abc/'+slug+'/'));assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow, noarchive');}
+ assert.equal((await h(req('unknown-child','page'))).status,404);
+ assert.equal((await h(req('sample-b','album','',cookie))).status,401);
+});
+test('previous long links redirect to the corresponding clean individual URL',async()=>{
+ const h=createGalleryHandler({albums,pages:{},readBlob,signZip:async()=>'',pathPrefix:'/abc',allowNamedEntry:true});const r=await h(req('sample-a','page','&chave='+key));assert.equal(r.status,303);assert.equal(r.headers.get('location'),'/abc/sample-a/');
+});
