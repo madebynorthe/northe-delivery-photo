@@ -1,0 +1,20 @@
+.photo-grid.masonry-grid{display:block;position:relative;width:100%;gap:0;isolation:isolate}
+.masonry-grid .photo-card{position:absolute;border-radius:7px;background:#fff;--frame-color:#b7c9f2;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--frame-color),0 6px 18px #243f7312;transition:box-shadow .2s}
+.photo-card.frame-1{--frame-color:#efd47e}.photo-card.frame-2{--frame-color:#edb2b5}.photo-card.frame-3{--frame-color:#abcbb3}
+.masonry-grid .photo-tile{position:relative;display:block;width:100%;height:100%;aspect-ratio:auto;margin:0;grid-column:auto;background:transparent;border-radius:7px;overflow:hidden;padding:0}
+.masonry-grid .photo-tile img{width:100%;height:100%;object-fit:contain;transform:none}
+.masonry-grid .photo-tile:hover img{transform:none}
+.masonry-grid .photo-card:hover{box-shadow:0 0 0 4px #fff,0 0 0 5px var(--frame-color),0 8px 24px #243f7326}
+.download-thumbnail{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 9px #001f5d32;z-index:2;transition:transform .18s,background .18s}
+.download-thumbnail::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+.download-thumbnail:hover{background:var(--yellow);transform:translateY(-2px)}
+.photo-retry{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#fff4df;color:var(--ink);font-size:14px;font-weight:800;padding:12px}
+/* A light ABC room around the full, uncropped photograph. */
+.lightbox,.lightbox::backdrop{background:#fffaf1;color:var(--ink)}
+.lightbox::before{content:"A  B  C";position:absolute;inset:8% -10%;display:grid;place-items:center;font:600 clamp(140px,28vw,430px)/1 'Fredoka',sans-serif;letter-spacing:.08em;color:#063db6;opacity:.035;transform:rotate(-13deg);pointer-events:none}
+.lightbox-topbar,.lightbox-bottom{background:#fffaf1ed;color:var(--ink)}
+.lightbox-title span,.lightbox-hint{color:#58698a}.lightbox .photo-counter,.lightbox .zoom-reset{color:var(--ink)}
+.lightbox .icon-button{color:var(--ink);background:#fff;box-shadow:0 2px 12px #193d8014}
+.lightbox .icon-button:hover{background:#ffedb0}.lightbox .download-photo{background:var(--blue);color:#fff}
+.full-photo{filter:drop-shadow(0 7px 16px #1c376f1a)}
+@media(max-width:760px){.masonry-grid .photo-card,.masonry-grid .photo-tile{border-radius:5px}.download-thumbnail{width:34px;height:34px;right:6px;bottom:6px}.lightbox-bottom .zoom-controls .icon-button{color:var(--ink);background:#fff}}
